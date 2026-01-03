@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Cart - SwiftBuy</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #ffe6eb; padding: 20px; }
+        h1 { color: #ff6b81; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ff6b81;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #ff6b81;
+            color: #fff;
+        }
+        tr:nth-child(even) { background-color: #fff0f3; }
+        a.button {
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            color: #fff;
+            background-color: #ff6b81;
+        }
+        a.button:hover { background-color: #ff4757; }
+    </style>
+</head>
+<body>
+<h1>Cart</h1>
+<a th:href="@{/dashboard}" style="color:#ff6b81;">← Back to Dashboard</a>
+<table>
+    <thead>
+    <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Total</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="item : ${cartItems}">
+        <td th:text="${item.product.name}"></td>
+        <td th:text="${item.product.price}"></td>
+        <td th:text="${item.quantity}"></td>
+        <td th:text="${item.product.price * item.quantity}"></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(cartItems)}">
+        <td colspan="4">Cart is empty</td>
+    </tr>
+    </tbody>
+</table>
+<div style="margin-top:20px;">
+    <a th:href="@{/cart/checkout}" class="button">Proceed to Payment</a>
+</div>
+</body>
+</html>

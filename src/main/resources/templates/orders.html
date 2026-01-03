@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Orders - SwiftBuy</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #fefefe; padding: 20px; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background: #ff6b6b; color: #fff; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        a { text-decoration: none; color: #1e90ff; }
+    </style>
+</head>
+<body>
+<h1>Orders</h1>
+<a th:href="@{/dashboard}">← Back to Dashboard</a>
+<table>
+    <thead>
+    <tr>
+        <th>Order ID</th>
+        <th>User ID</th>
+        <th>Total Amount</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="order : ${orders}">
+        <td th:text="${order.id}"></td>
+        <td th:text="${order.userId}"></td>
+        <td th:text="${order.totalAmount}"></td>
+        <td th:text="${order.status}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

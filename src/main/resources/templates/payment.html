@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Payment - SwiftBuy</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #ffe6eb; padding: 20px; }
+        h1 { color: #ff6b81; }
+        select, button {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ff6b81;
+            margin-top: 10px;
+        }
+        button {
+            background-color: #ff6b81;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover { background-color: #ff4757; }
+    </style>
+</head>
+<body>
+<h1>Payment</h1>
+<p>Total Amount: <span th:text="${totalAmount}"></span></p>
+<form th:action="@{/payment/process}" method="post">
+    <label>Select Payment Method:</label><br>
+    <select name="paymentMethod">
+        <option value="CREDIT_CARD">Credit Card</option>
+        <option value="UPI">UPI</option>
+        <option value="COD">Cash on Delivery</option>
+    </select><br><br>
+    <button type="submit">Pay & Checkout</button>
+</form>
+</body>
+</html>

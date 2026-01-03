@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Checkout - SwiftBuy</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #ffe6eb; padding: 20px; }
+        h1 { color: #ff6b81; }
+        a.button {
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: #fff;
+            background-color: #ff6b81;
+        }
+        a.button:hover { background-color: #ff4757; }
+    </style>
+</head>
+<body>
+<h1>Checkout</h1>
+<p>Thank you for your order! Click below to provide feedback:</p>
+<a th:href="@{/feedback}" class="button">Go to Feedback</a>
+</body>
+</html>

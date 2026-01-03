@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>SwiftBuy Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffe6eb; /* soft pink background */
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #ff6b81; /* reddish-pink header */
+            margin-top: 20px;
+        }
+
+        /* Shop info paragraph */
+        .shop-info {
+            background-color: #fff0f3;
+            padding: 20px;
+            border-radius: 10px;
+            color: #333;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* Cards container */
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        /* Individual card */
+        .card {
+            flex: 1 1 200px;
+            padding: 20px;
+            background-color: #ff6b81; /* reddish-pink card */
+            color: #fff;
+            text-align: center;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .card:hover {
+            background-color: #ff4757; /* darker pink on hover */
+        }
+
+        .card h2 {
+            margin: 0;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>SwiftBuy Dashboard</h1>
+
+<!-- Shop info paragraph -->
+<div class="shop-info">
+    Welcome to <strong>SwiftBuy</strong>! We are your trusted online store offering a wide range of products at the best prices.
+    <br>Email: contact@swiftbuy.com
+    <br>Phone: +91 9876543210
+</div>
+
+<!-- Dashboard Cards -->
+<div class="cards">
+    <a th:href="@{/products}" class="card">
+        <h2>Products</h2>
+    </a>
+    <a th:href="@{/orders}" class="card">
+        <h2>Orders</h2>
+    </a>
+    <a th:href="@{/cart}" class="card">
+        <h2>Cart</h2>
+    </a>
+
+</div>
+
+</body>
+</html>
